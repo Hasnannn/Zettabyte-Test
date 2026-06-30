@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Pricing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+        }
+        .header{
+            background: #1c2541;
+            color: #ffff;
+            text-align: center;
+            padding: 60px 20px 100px;
+        }
+        .header h1{
+            font-size: 40px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+        .header p{
+            color: #a9b1c9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        .card{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: -60px;
+            padding: 0 30px;
+        }
+        .cards{
+            background: #ffff;
+            width: 250px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.5 ease, box-shadow 0.5 ease;
+        }
+        .cards:hover{
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .cards.selected{
+            border: 2px solid #1ba6e0;
+        }
+        .card-header{
+            background: #2b3a55;
+            color: #ffff;
+            padding: 15px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card-header .save{
+            background: #1ba6e0;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 10px;
+        }
+        .price{
+            text-align: center;
+            padding: 25px 0;
+            color: #3333;
+        }
+        .price.dollar {
+            font-size: 15px;
+            vertical-align: top;
+        }
+        price.amount{
+            font-size: 50px;
+            font-weight: 300;
+        }
+        .price.month{
+            font-size: 15px;
+            color: #999;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 0 20px;
+        }
+        .features{
+            list-style:none;
+            padding: 20px;
+            font-size: 15px;
+            color: #5555;
+            line-height: 2;
+        }
+        .buy-button{
+            display: block;
+            width: 150px;
+            margin: 0 auto 25px;
+            padding: 10px 0;
+            background: #1ba6e0;
+            color: #ffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .buy-button:hover{
+            background: #1591c4;
+        }
+        .faq{
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .faq h2{
+            font-weight: 400;
+            color: #3333;
+            margin-bottom: 50px;
+        }
+        .faq-grid{
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            max-width: 700px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+        .faq-item{
+            max-width: 300px;
+        }
+        .faq-item h4{
+            margin-bottom: 10px;
+            color: #3333;
+        }
+        .faq-item p{
+            font-size: 15px;
+            color: #9999;
+            line-height: 1.5;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Simple Pricing!</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita natus iure cumque in repellendus
+            illum soluta, fugit ipsa officia, omnis, ut reprehenderit. Suscipit quod dolores molestias accusantium
+            pariatur totam sapiente.</p>
+    </div>
+    <div class="card">
+        <div class="cards" onclick="selectCard(this)">
+            <div class="card-header">BASIC</div>
+            <div class="price">
+                <span class="dollar">$</span><span class="amount">4</span><span class="month">/month</span>
+            </div>
+            <hr>
+            <ul class="features">
+                <li>10 Projects</li>
+                <li>10 Pages</li>
+                <li>100 MB Disk Space</li>
+            </ul>
+            <button class="buy-button" onclick="buyNow(event)" >BUY NOW</button>
+        </div>
+        <div class="cards" onclick="selectCard(this)">
+            <div class="card-header">STANDART <span class="save">Save 15%</span></div>
+            <div class="price">
+                <span class="dollar">$</span><span class="amount">8</span><span class="month">/month</span>
+            </div>
+            <hr>
+            <ul class="features">
+                <li>20 Projects</li>
+                <li>20 Pages</li>
+                <li>200 MB Disk Space</li>
+            </ul>
+            <button class="buy-button" onclick="buyNow(event)" >BUY NOW</button>
+        </div>
+        <div class="cards" onclick="selectCard(this)">
+            <div class="card-header">ADVANCE</div>
+            <div class="price">
+                <span class="dollar">$</span><span class="amount">12</span><span class="month">/month</span>
+            </div>
+            <hr>
+            <ul class="features">
+                <li>40 Projects</li>
+                <li>40 Pages</li>
+                <li>400 MB Disk Space</li>
+            </ul>
+            <button class="buy-button" onclick="buyNow(event)" >BUY NOW</button>
+        </div>
+    </div>
+
+    <div class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h4>How Does free trial works?</h4>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eligendi vel exercitationem nisi ipsa! 
+                    Consequatur maxime dolor sequi necessitatibus, harum illo, eaque molestiae ipsa saepe corporis eveniet! 
+                    Autem error ducimus nesciunt!</p>
+            </div>
+            <div class="faq-item">
+                <h4>Can i cancle any time?</h4>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eligendi vel exercitationem nisi ipsa! 
+                    Consequatur maxime dolor sequi necessitatibus, harum illo, eaque molestiae ipsa saepe corporis eveniet! 
+                    Autem error ducimus nesciunt!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectCard(card){
+         document.querySelectorAll('.card').forEach(function(c){
+            if (c != card) c.classList.remove('selected');
+         });
+         card.classList.toggle('selected');
+        }
+
+        function buyNow(event) {
+            event.stopPropagation();
+            alert("Thanks for buying!");
+        }
+
+    </script>
+</body>
+
+</html>
